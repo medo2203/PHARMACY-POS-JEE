@@ -70,7 +70,8 @@ public class PosServlet extends HttpServlet {
             req.setAttribute("error", e.getMessage());
             try {
                 req.setAttribute("medicines", medicineService.getAllMedicines());
-            } catch (Exception ignored) {}
+            } catch (Exception ignored) {
+            }
             req.getRequestDispatcher("/WEB-INF/views/pos/index.jsp").forward(req, resp);
         } catch (Exception e) {
             throw new ServletException(e);

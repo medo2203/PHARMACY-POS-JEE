@@ -144,17 +144,17 @@
       total += parseFloat(line);
       const tr = document.createElement('tr');
       tr.className = 'cart-item-row';
-      tr.innerHTML = `
-        <td class="small">${item.name}</td>
-        <td style="width:90px">
-          <div class="input-group input-group-sm">
-            <button class="btn btn-outline-secondary" type="button" onclick="changeQty(${id},-1)">−</button>
-            <span class="input-group-text px-2">${item.qty}</span>
-            <button class="btn btn-outline-secondary" type="button" onclick="changeQty(${id},1)">+</button>
-          </div>
-        </td>
-        <td class="small fw-semibold">${line}</td>
-        <td><button class="btn btn-sm btn-link text-danger p-0" onclick="changeQty(${id},-999)">✕</button></td>`;
+      tr.innerHTML =
+        '<td class="small">' + item.name + '</td>' +
+        '<td style="width:110px">' +
+          '<div class="input-group input-group-sm">' +
+            '<button class="btn btn-outline-secondary" type="button" onclick="changeQty(' + id + ',-1)">&#8722;</button>' +
+            '<input type="text" class="form-control text-center px-0" value="' + item.qty + '" readonly style="max-width:38px">' +
+            '<button class="btn btn-outline-secondary" type="button" onclick="changeQty(' + id + ',1)">+</button>' +
+          '</div>' +
+        '</td>' +
+        '<td class="small fw-semibold">' + line + '</td>' +
+        '<td><button class="btn btn-sm btn-link text-danger p-0" onclick="changeQty(' + id + ',-999)">\u00D7</button></td>';
       tbody.appendChild(tr);
     });
     document.getElementById('cartTotal').textContent = total.toFixed(2) + ' MAD';
@@ -181,7 +181,7 @@
   document.getElementById('searchInput').addEventListener('input', function () {
     const q = this.value.toLowerCase().trim();
     document.querySelectorAll('.medicine-item').forEach(el => {
-      el.style.display = el.dataset.name.includes(q) ? '' : 'none';
+      el.style.display = el.dataset.name.toLowerCase().includes(q) ? '' : 'none';
     });
   });
 </script>

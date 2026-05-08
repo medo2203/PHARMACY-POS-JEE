@@ -36,7 +36,7 @@ public class SaleDAO {
             String itemSql = "INSERT INTO sale_items (sale_id, medicine_id, medicine_name, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)";
             String stockSql = "UPDATE medicines SET quantity = quantity - ? WHERE id = ? AND quantity >= ?";
             try (PreparedStatement itemPs = con.prepareStatement(itemSql);
-                 PreparedStatement stockPs = con.prepareStatement(stockSql)) {
+                    PreparedStatement stockPs = con.prepareStatement(stockSql)) {
                 for (SaleItem item : sale.getItems()) {
                     // deduct stock (fail if insufficient)
                     stockPs.setInt(1, item.getQuantity());
@@ -87,9 +87,9 @@ public class SaleDAO {
 
     public Sale findById(int id) throws SQLException {
         String sql = "SELECT s.*, u.username AS cashier_name FROM sales s " +
-                     "LEFT JOIN users u ON s.cashier_id = u.id WHERE s.id = ?";
+                "LEFT JOIN users u ON s.cashier_id = u.id WHERE s.id = ?";
         try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+                PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -105,10 +105,10 @@ public class SaleDAO {
     public List<Sale> findAll() throws SQLException {
         List<Sale> list = new ArrayList<>();
         String sql = "SELECT s.*, u.username AS cashier_name FROM sales s " +
-                     "LEFT JOIN users u ON s.cashier_id = u.id ORDER BY s.sold_at DESC";
+                "LEFT JOIN users u ON s.cashier_id = u.id ORDER BY s.sold_at DESC";
         try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 list.add(mapSale(rs));
             }

@@ -22,7 +22,7 @@ public class SupplierDAO {
 
     public List<Supplier> searchByKeyword(String keyword) throws SQLException {
         List<Supplier> list = new ArrayList<>();
-        String sql = "SELECT * FROM suppliers WHERE name LIKE ? OR email LIKE ? OR phone LIKE ?";
+        String sql = "SELECT * FROM suppliers WHERE name ILIKE ? OR email ILIKE ? OR phone ILIKE ?";
         String like = "%" + keyword + "%";
         try (Connection con = DBConnection.getConnection();
                 PreparedStatement ps = con.prepareStatement(sql)) {

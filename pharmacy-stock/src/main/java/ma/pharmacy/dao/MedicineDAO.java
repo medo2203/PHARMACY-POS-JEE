@@ -29,7 +29,7 @@ public class MedicineDAO {
                 "FROM medicines m " +
                 "LEFT JOIN categories c ON m.category_id = c.id " +
                 "LEFT JOIN suppliers s ON m.supplier_id = s.id " +
-                "WHERE m.name LIKE ? OR m.description LIKE ? OR c.name LIKE ?";
+                "WHERE m.name ILIKE ? OR m.description ILIKE ? OR c.name ILIKE ?";
         String like = "%" + keyword + "%";
         try (Connection con = DBConnection.getConnection();
                 PreparedStatement ps = con.prepareStatement(sql)) {

@@ -30,9 +30,11 @@ public class SaleService {
 
         for (int i = 0; i < medicineIds.length; i++) {
             Medicine m = medicineDAO.findById(medicineIds[i]);
-            if (m == null) throw new IllegalArgumentException("Medicine not found: ID " + medicineIds[i]);
+            if (m == null)
+                throw new IllegalArgumentException("Medicine not found: ID " + medicineIds[i]);
             int qty = quantities[i];
-            if (qty <= 0) throw new IllegalArgumentException("Invalid quantity for: " + m.getName());
+            if (qty <= 0)
+                throw new IllegalArgumentException("Invalid quantity for: " + m.getName());
             if (m.getQuantity() < qty) {
                 throw new IllegalArgumentException("Insufficient stock for: " + m.getName() +
                         " (available: " + m.getQuantity() + ")");
