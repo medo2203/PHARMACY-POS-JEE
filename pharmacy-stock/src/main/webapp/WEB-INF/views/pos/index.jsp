@@ -43,13 +43,13 @@
       <div class="row g-2" id="medicineGrid">
         <c:forEach var="m" items="${medicines}">
           <div class="col-6 col-md-4 col-xl-3 medicine-item"
-               data-name="${m.name.toLowerCase()}"
+               data-name="${m.name}"
                data-id="${m.id}"
                data-name-val="${m.name}"
                data-price="${m.price}"
                data-stock="${m.quantity}">
             <div class="card medicine-card h-100 ${m.quantity == 0 ? 'out-of-stock border-secondary' : 'border-primary'}"
-                 onclick="addToCart(${m.id}, '${m.name.replace("'","\\'") }', ${m.price}, ${m.quantity})">
+                 onclick="addToCart(this)">
               <div class="card-body p-2 text-center">
                 <div class="fs-2 mb-1">
                   <c:choose>
@@ -107,7 +107,12 @@
   // cart: { medicineId: { name, price, qty, stock } }
   const cart = {};
 
-  function addToCart(id, name, price, stock) {
+  function addToCart(el) {
+    const p = el.closest('.medicine-item');
+    const id = p.dataset.id;
+    const name = p.dataset.nameVal;
+    const price = parseFloat(p.dataset.price);
+    const stock = parseInt(p.dataset.stock);
     if (cart[id]) {
       if (cart[id].qty >= stock) { alert('Max stock reached for ' + name); return; }
       cart[id].qty++;

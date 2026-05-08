@@ -3,7 +3,6 @@ package ma.pharmacy.dao;
 import ma.pharmacy.model.Sale;
 import ma.pharmacy.model.SaleItem;
 
-import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
