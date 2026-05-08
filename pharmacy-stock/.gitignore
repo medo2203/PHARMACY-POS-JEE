@@ -1,0 +1,4 @@
+# .env — never commit this file
+.env
+*.env
+/logs
