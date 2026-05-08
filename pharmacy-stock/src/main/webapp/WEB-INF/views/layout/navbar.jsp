@@ -22,6 +22,9 @@
         <li class="nav-item">
           <a class="nav-link" href="${pageContext.request.contextPath}/stock"><i class="bi bi-boxes"></i> Stock</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link" href="${pageContext.request.contextPath}/pos"><i class="bi bi-cart3"></i> POS</a>
+        </li>
         <c:if test="${sessionScope.loggedUser.role == 'ADMIN'}">
         <li class="nav-item">
           <a class="nav-link" href="${pageContext.request.contextPath}/users"><i class="bi bi-people"></i> Users</a>

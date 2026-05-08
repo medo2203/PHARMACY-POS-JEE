@@ -5,10 +5,14 @@ ma/pharmacy/model/Category.class
 ma/pharmacy/model/StockMovement.class
 ma/pharmacy/listener/MigrationRunner.class
 ma/pharmacy/dao/DBConnection.class
+ma/pharmacy/service/SaleService.class
+ma/pharmacy/model/Sale.class
 ma/pharmacy/model/Supplier.class
+ma/pharmacy/model/SaleItem.class
 ma/pharmacy/dao/MedicineDAO.class
 ma/pharmacy/filter/AuthFilter.class
 ma/pharmacy/service/StockService.class
+ma/pharmacy/servlet/PosServlet.class
 ma/pharmacy/dao/SupplierDAO.class
 ma/pharmacy/model/User.class
 ma/pharmacy/filter/LoggerFilter$1.class
@@ -24,3 +28,4 @@ ma/pharmacy/servlet/SupplierServlet.class
 ma/pharmacy/dao/UserDAO.class
 ma/pharmacy/servlet/UserServlet.class
 ma/pharmacy/dao/StockDAO.class
+ma/pharmacy/dao/SaleDAO.class
